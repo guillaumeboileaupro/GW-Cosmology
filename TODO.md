@@ -5,3 +5,14 @@
 - [ ] **COS-03 - Validate spectral conventions**: Test normalization, units, limiting cases, parameter boundaries and numerical integration.
 - [ ] **COS-04 - Expose numerical model APIs**: Provide vectorized evaluation, optional compiled acceleration and reproducible parameter sweeps.
 - [ ] **COS-05 - Release cosmological model packages**: Deliver independent examples, CLI, wheel and Conda qualification.
+
+## Implementation checkpoints
+
+Complete these checkpoints within their parent tasks; keep the parent open until its acceptance checks are satisfied.
+
+- [ ] **COS-01.1 - Establish cosmological distances and time-redshift contracts**: Specify expansion history, Hubble parameter and distance definitions, with unit tests for inverse relations and valid domains.
+- [ ] **COS-01.2 - Establish background quantity conversions**: Define Omega_GW, characteristic strain and strain PSD conventions with explicit Hubble parameter and one-sidedness; check analytical round trips.
+- [ ] **COS-02.1 - Develop cosmic-string spectra**: Choose documented network models, implement parameterized spectral integration and stable interpolation, then compare computed spectra with an independently identified reference; no embedded reference tables as predictions.
+- [ ] **COS-02.2 - Develop first-order phase-transition spectra**: Implement independently sourced physical and phenomenological spectral families. Check peak normalization, asymptotic slopes, admissible parameter regions and convergence.
+- [ ] **COS-02.3 - Develop stellar-formation and metallicity interfaces**: Provide redshift/time-dependent rate models and metallicity distributions using cited definitions; separate astrophysical assumptions from cosmological expansion.
+- [ ] **COS-03.1 - Validate smooth spectral shapes and derivatives**: Check break normalization, logarithmic stability, asymptotic slopes and finite-difference derivatives across valid parameter ranges.

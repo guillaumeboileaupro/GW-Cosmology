@@ -46,3 +46,20 @@ Deliver independent examples, CLI, wheel and Conda qualification.
 2. Implement the domain-specific functionality and compare against documented references.
 3. Integrate compatible dependency releases with contract tests.
 4. Qualify Linux distribution artifacts and document limitations.
+
+## Implementation sequence and acceptance
+
+Own physical cosmology, background spectra and parameter conventions independent of detector response, noise and statistical inference.
+
+Start with contracts and independently runnable synthetic fixtures. Implement model families in isolation; integrate only compatible interfaces. Run scientific reference comparisons separately from software checks.
+
+| Checkpoint | Parent | Work | Acceptance evidence |
+| --- | --- | --- | --- |
+| COS-01.1 | COS-01 | Establish cosmological distances and time-redshift contracts | Specify expansion history, Hubble parameter and distance definitions, with unit tests for inverse relations and valid domains. |
+| COS-01.2 | COS-01 | Establish background quantity conversions | Define Omega_GW, characteristic strain and strain PSD conventions with explicit Hubble parameter and one-sidedness; check analytical round trips. |
+| COS-02.1 | COS-02 | Develop cosmic-string spectra | Choose documented network models, implement parameterized spectral integration and stable interpolation, then compare computed spectra with an independently identified reference; no embedded reference tables as predictions. |
+| COS-02.2 | COS-02 | Develop first-order phase-transition spectra | Implement independently sourced physical and phenomenological spectral families. Check peak normalization, asymptotic slopes, admissible parameter regions and convergence. |
+| COS-02.3 | COS-02 | Develop stellar-formation and metallicity interfaces | Provide redshift/time-dependent rate models and metallicity distributions using cited definitions; separate astrophysical assumptions from cosmological expansion. |
+| COS-03.1 | COS-03 | Validate smooth spectral shapes and derivatives | Check break normalization, logarithmic stability, asymptotic slopes and finite-difference derivatives across valid parameter ranges. |
+
+Record the exact test command, input/model versions, expected quantities and tolerance rationale in the validation documentation. Mark a checkpoint complete only when its required evidence exists.
