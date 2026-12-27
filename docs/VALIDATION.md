@@ -1,6 +1,6 @@
 # Validation
 
-The scientific requirements and interface design are defined. Model implementations and physical validation are planned.
+A detector-independent reference evaluates the phase-transition double-break Omega spectrum in log space and converts total one-sided strain PSD to and from Omega.
 
 | Qualification | Evidence |
 | --- | --- |
@@ -19,3 +19,9 @@ The scientific requirements and interface design are defined. Model implementati
 - COS-05: Deliver independent examples, CLI, wheel and Conda qualification.
 
 Scientific results and performance targets are not established by documentation or contract tests alone.
+
+## Spectral research reference
+
+- COS-01.2 / COS-02.2 / COS-03.1: tests compare the double-break expression with direct evaluation, normalization at the peak, logarithmic derivative, low-frequency slope +9, high-frequency slope -4 and PSD/Omega round trips. Hubble parameter is in s^-1 and is not hardcoded.
+- References: [Boileau et al., JCAP 02 (2023) 056](https://doi.org/10.1088/1475-7516/2023/02/056); [LISA France 2023 presentation](https://indico.in2p3.fr/event/30756/contributions/131474/attachments/81259/119646/06%20-%20G_Boileau_LISA_France_23.pdf#page=37); [Romano and Cornish, 2017, Eq. 2.18](https://doi.org/10.1007/s41114-017-0004-1).
+- No microphysical sound-shell calculation, cosmic-string spectrum, expansion-history integration or sensitivity result has been qualified. Reference study for cosmic strings: [Phys. Rev. D 105, 023510](https://doi.org/10.1103/PhysRevD.105.023510).

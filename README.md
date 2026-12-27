@@ -8,7 +8,7 @@ Documented spectral models with physical parameters, units, admissible ranges an
 
 ## Development status
 
-The scientific requirements and interface design are defined. Model implementations and physical validation are planned.
+A detector-independent reference evaluates the phase-transition double-break Omega spectrum in log space and converts total one-sided strain PSD to and from Omega.
 
 ## Technology
 
@@ -24,6 +24,7 @@ Python; optional native kernels. Linux is the target platform. Software releases
 
 ```bash
 python3 scripts/check_specification.py
+PYTHONPATH=src python3 -m unittest discover -s tests -v
 ```
 
 - [Requirements](SPECIFICATIONS.md)

@@ -16,3 +16,7 @@ Complete these checkpoints within their parent tasks; keep the parent open until
 - [ ] **COS-02.2 - Develop first-order phase-transition spectra**: Implement independently sourced physical and phenomenological spectral families. Check peak normalization, asymptotic slopes, admissible parameter regions and convergence.
 - [ ] **COS-02.3 - Develop stellar-formation and metallicity interfaces**: Provide redshift/time-dependent rate models and metallicity distributions using cited definitions; separate astrophysical assumptions from cosmological expansion.
 - [ ] **COS-03.1 - Validate smooth spectral shapes and derivatives**: Check break normalization, logarithmic stability, asymptotic slopes and finite-difference derivatives across valid parameter ranges.
+
+## Current spectral research implementation
+
+- A detector-independent reference evaluates the phase-transition double-break Omega spectrum in log space and converts total one-sided strain PSD to and from Omega. See [validation](docs/VALIDATION.md). Further acceptance criteria remain open.
