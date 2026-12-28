@@ -20,3 +20,8 @@ Complete these checkpoints within their parent tasks; keep the parent open until
 ## Current spectral research implementation
 
 - A detector-independent reference evaluates the phase-transition double-break Omega spectrum in log space and converts total one-sided strain PSD to and from Omega. See [validation](docs/VALIDATION.md). Further acceptance criteria remain open.
+
+## Observation and spectral qualification checkpoints
+
+- [ ] Verify the exact stochastic strain PSD convention and conversion from Omega_GW with a declared Hubble constant and polarization normalization. Test a power-law and one explicitly sourced phase-transition model separately before summing components.
+- [ ] Require each detector adapter to apply its own response/CSD normalization; compare the zero-signal case, linear mixture closure and round-trip strain/Omega calculations.
