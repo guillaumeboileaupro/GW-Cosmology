@@ -25,3 +25,8 @@ Complete these checkpoints within their parent tasks; keep the parent open until
 
 - [ ] Verify the exact stochastic strain PSD convention and conversion from Omega_GW with a declared Hubble constant and polarization normalization. Test a power-law and one explicitly sourced phase-transition model separately before summing components.
 - [ ] Require each detector adapter to apply its own response/CSD normalization; compare the zero-signal case, linear mixture closure and round-trip strain/Omega calculations.
+
+## Next integrated scientific milestones (2026-12-29)
+
+- [ ] **COS-01.3**: Publish a detector-neutral total one-sided strain/Omega provenance contract with explicit H0, cosmology and polarization content. Independently compare projection through ET-Instrument's long-wavelength isotropic covariance and future LISA sky-averaged response; no detector normalization inside physical spectra.
+- [ ] **COS-02.4**: When extending cosmic-string and phase-transition families, propagate model version, parameter domain, numerical integration tolerance and spectral support to GW-Core metadata; verify derivatives and asymptotic/zero-amplitude limits before combining with astrophysical components.
