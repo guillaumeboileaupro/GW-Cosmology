@@ -30,3 +30,10 @@ Complete these checkpoints within their parent tasks; keep the parent open until
 
 - [ ] **COS-01.3**: Publish a detector-neutral total one-sided strain/Omega provenance contract with explicit H0, cosmology and polarization content. Independently compare projection through ET-Instrument's long-wavelength isotropic covariance and future LISA sky-averaged response; no detector normalization inside physical spectra.
 - [ ] **COS-02.4**: When extending cosmic-string and phase-transition families, propagate model version, parameter domain, numerical integration tolerance and spectral support to GW-Core metadata; verify derivatives and asymptotic/zero-amplitude limits before combining with astrophysical components.
+
+## Native-first architecture correction
+
+- [ ] **Native production gate**: Implement the positive-frequency Omega/strain conversions and double-break evaluation in Rust, without changing model equations or float-range semantics. Preserve explicit H0, cosmological parameters and publication references. Record owned native API, shared data schema, independent scientific parity, Linux build, parallel CPU and bounded-memory measurements. Qualify CUDA/ROCm and distributed execution by workload; do not close this gate on documentation or Python-only tests.
+- [ ] **Constants and configuration gate**: Audit all physical literals and consume versioned GW-Constants where applicable; retain explicit configuration, reference fixtures and historical parameter sets; test unit and binary64 parity.
+
+- [ ] **Native double-break gate**: Rust double-break Omega and total-strain kernels, positive frequency grid, independent CPU workers and PyO3 binding implemented; require CI parity with Python model and measure resource scaling before production rollout. H0 remains caller supplied.
