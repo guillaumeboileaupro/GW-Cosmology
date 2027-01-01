@@ -78,3 +78,48 @@ def strain_psd_to_omega(frequency_hz: float, strain_psd: float, hubble_s_inv: fl
     if strain_psd == 0:
         return 0.0
     return _exp_finite(log(2*pi*pi/3)+3*log(f)+log(strain_psd)-2*log(h))
+
+
+def strain_psd_to_characteristic_strain(frequency_hz: float, strain_psd: float) -> float:
+    """Dimensionless h_c=sqrt(f*S_h) from the one-sided total strain PSD (1/Hz)."""
+    f = _positive(frequency_hz,"frequency")
+    if not isfinite(strain_psd) or strain_psd < 0:
+        raise ValueError("PSD must be nonnegative and finite")
+    if strain_psd == 0:
+        return 0.0
+    return _exp_finite((log(f)+log(strain_psd))/2)
+
+
+def characteristic_strain_to_strain_psd(frequency_hz: float,
+                                        characteristic_strain: float) -> float:
+    """Inverse one-sided total strain PSD, S_h=h_c^2/f in 1/Hz."""
+    f = _positive(frequency_hz,"frequency")
+    if not isfinite(characteristic_strain) or characteristic_strain < 0:
+        raise ValueError("characteristic strain must be nonnegative and finite")
+    if characteristic_strain == 0:
+        return 0.0
+    return _exp_finite(2*log(characteristic_strain)-log(f))
+
+
+def omega_to_characteristic_strain(frequency_hz: float, omega: float,
+                                   hubble_s_inv: float) -> float:
+    """h_c=sqrt(3*Omega/(2*pi^2))*H0/f, evaluated without an intermediate PSD."""
+    f = _positive(frequency_hz,"frequency")
+    h = _positive(hubble_s_inv,"Hubble parameter")
+    if not isfinite(omega) or omega < 0:
+        raise ValueError("Omega must be nonnegative and finite")
+    if omega == 0:
+        return 0.0
+    return _exp_finite((log(3/(2*pi*pi))+log(omega))/2+log(h)-log(f))
+
+
+def characteristic_strain_to_omega(frequency_hz: float, characteristic_strain: float,
+                                   hubble_s_inv: float) -> float:
+    """Inverse Omega=2*pi^2*f^2*h_c^2/(3*H0^2)."""
+    f = _positive(frequency_hz,"frequency")
+    h = _positive(hubble_s_inv,"Hubble parameter")
+    if not isfinite(characteristic_strain) or characteristic_strain < 0:
+        raise ValueError("characteristic strain must be nonnegative and finite")
+    if characteristic_strain == 0:
+        return 0.0
+    return _exp_finite(log(2*pi*pi/3)+2*(log(f)+log(characteristic_strain)-log(h)))

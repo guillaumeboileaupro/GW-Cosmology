@@ -63,6 +63,36 @@ pub fn strain_to_omega(f:f64,sh:f64,h:f64) -> Result<f64,Error> {
     checked_exp((2.*PI*PI/3.).ln()+3.*f.ln()+sh.ln()-2.*h.ln())
 }
 
+/// Dimensionless h_c=sqrt(f*S_h) from the one-sided total strain PSD.
+pub fn strain_to_characteristic(f:f64,sh:f64) -> Result<f64,Error> {
+    positive(f)?;
+    if !sh.is_finite() || sh<0. {return Err(Error::Domain);}
+    if sh==0. {return Ok(0.);}
+    checked_exp((f.ln()+sh.ln())/2.)
+}
+
+pub fn characteristic_to_strain(f:f64,hc:f64) -> Result<f64,Error> {
+    positive(f)?;
+    if !hc.is_finite() || hc<0. {return Err(Error::Domain);}
+    if hc==0. {return Ok(0.);}
+    checked_exp(2.*hc.ln()-f.ln())
+}
+
+/// h_c=sqrt(3*Omega/(2*pi^2))*H0/f without an intermediate PSD.
+pub fn omega_to_characteristic(f:f64,omega:f64,h:f64) -> Result<f64,Error> {
+    positive(f)?;positive(h)?;
+    if !omega.is_finite() || omega<0. {return Err(Error::Domain);}
+    if omega==0. {return Ok(0.);}
+    checked_exp(((3./(2.*PI*PI)).ln()+omega.ln())/2.+h.ln()-f.ln())
+}
+
+pub fn characteristic_to_omega(f:f64,hc:f64,h:f64) -> Result<f64,Error> {
+    positive(f)?;positive(h)?;
+    if !hc.is_finite() || hc<0. {return Err(Error::Domain);}
+    if hc==0. {return Ok(0.);}
+    checked_exp((2.*PI*PI/3.).ln()+2.*(f.ln()+hc.ln()-h.ln()))
+}
+
 /// Independent frequency slices, bounded worker count and deterministic output.
 pub fn phase_transition_grid(f:&[f64],p:PhaseTransition,workers:usize)
     -> Result<Vec<(f64,f64)>,Error> {
@@ -102,5 +132,23 @@ mod tests {
             assert!((strain_to_omega(freq,sh,p.hubble_s_inv).unwrap()/omega-1.).abs()<1e-12);
         }
         assert!(phase_transition_grid(&[0.,0.2],p,1).is_err());
+    }
+    #[test]
+    fn characteristic_strain_conventions() {
+        // H0=pi, Omega=2/3 makes 3*H0^2*Omega/(2*pi^2)=1.
+        let close=|a:f64,b:f64| assert!((a/b-1.).abs()<2e-13,"{a} {b}");
+        close(omega_to_characteristic(2.,2./3.,PI).unwrap(),0.5);
+        close(omega_to_strain(2.,2./3.,PI).unwrap(),0.125);
+        for f in [1e-9,1e-3,1e3] {
+            let hc=omega_to_characteristic(f,1e-10,2.2e-18).unwrap();
+            let sh=omega_to_strain(f,1e-10,2.2e-18).unwrap();
+            close(strain_to_characteristic(f,sh).unwrap(),hc);
+            close(characteristic_to_strain(f,hc).unwrap(),sh);
+            close(characteristic_to_omega(f,hc,2.2e-18).unwrap(),1e-10);
+        }
+        assert_eq!(omega_to_characteristic(1.,0.,1.),Ok(0.));
+        assert_eq!(omega_to_characteristic(1.,1.,0.),Err(Error::Domain));
+        assert_eq!(characteristic_to_omega(1.,-1.,1.),Err(Error::Domain));
+        assert_eq!(characteristic_to_strain(1.,1e200),Err(Error::Range));
     }
 }
