@@ -21,6 +21,8 @@ Complete these checkpoints within their parent tasks; keep the parent open until
 
 - A detector-independent reference evaluates the phase-transition double-break Omega spectrum in log space and converts total one-sided strain PSD to and from Omega. See [validation](docs/VALIDATION.md). Further acceptance criteria remain open.
 
+- COS-01.2: Omega_GW, characteristic strain and one-sided total strain PSD conversions are implemented in Python, Rust and the PyO3 binding with a caller-supplied Hubble parameter. Close the checkpoint after the Linux CI jobs pass.
+
 ## Observation and spectral qualification checkpoints
 
 - [ ] Verify the exact stochastic strain PSD convention and conversion from Omega_GW with a declared Hubble constant and polarization normalization. Test a power-law and one explicitly sourced phase-transition model separately before summing components.
