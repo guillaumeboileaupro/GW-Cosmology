@@ -40,3 +40,5 @@ jobs:
         env:
           GW_COSMOLOGY_REQUIRE_NATIVE: "1"
         run: .venv/bin/python -m unittest discover -s tests -v
+      - name: Run the documented notebook evidence command
+        run: .venv/bin/python -m gw_cosmology.spectral_evidence "$RUNNER_TEMP/evidence"
